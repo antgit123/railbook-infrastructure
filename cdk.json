@@ -1,0 +1,18 @@
+{
+  "app": "npx ts-node --prefer-ts-exts bin/railbook.ts",
+  "watch": {
+    "include": ["**"],
+    "exclude": ["README.md", "cdk*.json", "**/*.d.ts", "**/*.js", "tsconfig.json", "node_modules", "dist", "cdk.out"]
+  },
+  "context": {
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/aws-iam:minimizePolicies": true,
+    "@aws-cdk/aws-ecs:arnFormatIncludesClusterName": true,
+    "railbook:environments": {
+      "dev":     { "account": "REPLACE_DEV_ACCOUNT_ID",     "region": "ap-southeast-2" },
+      "staging": { "account": "REPLACE_STAGING_ACCOUNT_ID", "region": "ap-southeast-2" },
+      "prod":    { "account": "REPLACE_PROD_ACCOUNT_ID",    "region": "ap-southeast-2" }
+    }
+  }
+}
